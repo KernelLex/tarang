@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rvu-navy: rgb(35, 48, 57);
+  --rvu-gold: rgb(215, 172, 84);
+  --rvu-dark: rgb(55, 52, 53);
+  --rvu-black: #000000;
+  --rvu-muted-gold: rgba(215, 172, 84, 0.6);
+  --rvu-muted-gray: rgba(255, 255, 255, 0.4);
+  /* Green accent - ONLY for Hero section */
+  --rvu-green-accent: #10b981;
+  --rvu-green-glow: rgba(16, 185, 129, 0.3);
+}
+
+@layer base {
+  html {
+    background-color: #000000 !important;
+  }
+
+  body {
+    @apply bg-rvu-black text-rvu-gold font-sans antialiased;
+    background-color: #000000 !important;
+    color: rgb(215, 172, 84) !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    @apply border-rvu-dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+/* Reveal animation styles */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-section.revealed {
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+.introBgCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Intro Overlay Animations */
+@keyframes intro-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(215, 172, 84, 0.3);
+  }
+
+  50% {
+    text-shadow: 0 0 20px rgba(215, 172, 84, 0.6), 0 0 10px rgba(16, 185, 129, 0.2);
+  }
+}
+
+@keyframes bounce-subtle {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-intro-enter {
+  animation: intro-enter 700ms ease-out forwards;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3s infinite ease-in-out;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s infinite ease-in-out;
+}
+
+/* Cubic bezier for exit */
+.cubic-bezier-exit {
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-intro-enter,
+  .animate-glow-pulse,
+  .animate-bounce-subtle {
+    animation: none;
+  }
+}
